@@ -1,0 +1,471 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;700&family=DM+Sans:wght@400;500&display=swap');
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body, .root {
+  font-family: 'DM Sans', var(--font-sans), sans-serif;
+  color: var(--color-text-primary);
+  background: transparent;
+}
+
+.page { max-width: 760px; padding: 0 0 3rem; }
+
+.hero {
+  border-left: 4px solid #B8810A;
+  padding: 1.5rem 1.75rem;
+  margin-bottom: 2.5rem;
+  background: var(--color-background-secondary);
+  border-radius: 0 var(--border-radius-lg) var(--border-radius-lg) 0;
+}
+
+.brand-name {
+  font-family: 'Playfair Display', var(--font-serif), serif;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  color: var(--color-text-primary);
+  line-height: 1.2;
+}
+
+.brand-tagline {
+  font-size: 14px;
+  color: var(--color-text-secondary);
+  margin-top: 6px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.three-words {
+  display: flex;
+  gap: 10px;
+  margin-top: 1rem;
+  flex-wrap: wrap;
+}
+
+.word-pill {
+  background: #B8810A;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 500;
+  padding: 4px 14px;
+  border-radius: 20px;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.section { margin-bottom: 2rem; }
+
+.section-label {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #B8810A;
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.section-label::after {
+  content: '';
+  flex: 1;
+  height: 0.5px;
+  background: var(--color-border-tertiary);
+}
+
+.persona-card {
+  background: var(--color-background-primary);
+  border: 0.5px solid var(--color-border-tertiary);
+  border-radius: var(--border-radius-lg);
+  padding: 1.25rem 1.5rem;
+  display: flex;
+  gap: 1.25rem;
+  align-items: flex-start;
+}
+
+.persona-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #FDF3E0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 22px;
+}
+
+.persona-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 17px;
+  font-weight: 500;
+  margin-bottom: 4px;
+  color: var(--color-text-primary);
+}
+
+.persona-desc {
+  font-size: 14px;
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.tone-card {
+  background: var(--color-background-primary);
+  border: 0.5px solid var(--color-border-tertiary);
+  border-radius: var(--border-radius-lg);
+  padding: 1rem 1.25rem;
+}
+
+.tone-card-label {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+  margin-bottom: 6px;
+}
+
+.tone-card-value {
+  font-size: 15px;
+  color: var(--color-text-primary);
+  line-height: 1.5;
+}
+
+.tone-slider {
+  margin-bottom: 12px;
+}
+
+.slider-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--color-text-secondary);
+  margin-bottom: 4px;
+}
+
+.slider-track {
+  height: 4px;
+  background: var(--color-background-secondary);
+  border-radius: 2px;
+  position: relative;
+}
+
+.slider-fill {
+  height: 100%;
+  background: #B8810A;
+  border-radius: 2px;
+}
+
+.slider-dot {
+  width: 12px;
+  height: 12px;
+  background: #B8810A;
+  border-radius: 50%;
+  position: absolute;
+  top: -4px;
+  transform: translateX(-50%);
+  box-shadow: 0 0 0 3px var(--color-background-primary);
+}
+
+.do-dont {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.do-card {
+  background: var(--color-background-primary);
+  border: 0.5px solid var(--color-border-tertiary);
+  border-radius: var(--border-radius-lg);
+  padding: 1rem 1.25rem;
+}
+
+.do-card-header {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+  padding-bottom: 8px;
+  border-bottom: 0.5px solid var(--color-border-tertiary);
+}
+
+.do-card-header.do { color: #3B6D11; }
+.do-card-header.dont { color: #A32D2D; }
+
+.do-item {
+  font-size: 13px;
+  color: var(--color-text-secondary);
+  line-height: 1.55;
+  padding: 4px 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.do-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  margin-top: 6px;
+}
+
+.do-dot.do { background: #639922; }
+.do-dot.dont { background: #E24B4A; }
+
+.example-pair {
+  background: var(--color-background-primary);
+  border: 0.5px solid var(--color-border-tertiary);
+  border-radius: var(--border-radius-lg);
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+
+.example-header {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 8px 14px;
+  border-bottom: 0.5px solid var(--color-border-tertiary);
+}
+
+.example-header.them { color: #A32D2D; background: #FCEBEB; }
+.example-header.us { color: #3B6D11; background: #EAF3DE; }
+
+.example-body {
+  font-size: 14px;
+  color: var(--color-text-primary);
+  padding: 12px 14px;
+  line-height: 1.6;
+}
+
+.channel-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 10px;
+}
+
+.channel-card {
+  background: var(--color-background-primary);
+  border: 0.5px solid var(--color-border-tertiary);
+  border-radius: var(--border-radius-lg);
+  padding: 1rem;
+}
+
+.channel-name {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-text-primary);
+  margin-bottom: 6px;
+}
+
+.channel-rule {
+  font-size: 12px;
+  color: var(--color-text-secondary);
+  line-height: 1.5;
+}
+
+.values-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.value-tag {
+  background: var(--color-background-secondary);
+  border: 0.5px solid var(--color-border-tertiary);
+  border-radius: var(--border-radius-md);
+  padding: 8px 14px;
+  font-size: 13px;
+  color: var(--color-text-primary);
+  line-height: 1.4;
+}
+
+.value-tag strong {
+  display: block;
+  font-weight: 500;
+  font-size: 12px;
+  color: #B8810A;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 2px;
+}
+
+.mission-block {
+  border-left: 3px solid #B8810A;
+  padding: 1rem 1.25rem;
+  background: var(--color-background-secondary);
+  border-radius: 0 var(--border-radius-md) var(--border-radius-md) 0;
+  font-size: 15px;
+  color: var(--color-text-primary);
+  line-height: 1.65;
+}
+
+@media (max-width: 500px) {
+  .grid-2, .do-dont { grid-template-columns: 1fr; }
+  .channel-grid { grid-template-columns: 1fr 1fr; }
+}
+</style>
+
+<div class="page">
+
+  <div class="hero">
+    <div class="brand-name">Hardwood Bargains</div>
+    <div class="brand-tagline">Brand Voice Guide</div>
+    <div class="three-words">
+      <span class="word-pill">Affordable</span>
+      <span class="word-pill">Luxury</span>
+      <span class="word-pill">Customer First</span>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Who we are</div>
+    <div class="persona-card">
+      <div class="persona-icon">🔨</div>
+      <div>
+        <div class="persona-title">The knowledgeable contractor friend</div>
+        <div class="persona-desc">We're not a polished showroom. We're the friend who knows floors inside and out — who cuts through the noise, tells you exactly what you need, and won't let you overpay or undersell yourself on quality. We manufacture our own product, so we know it better than anyone.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Our mission</div>
+    <div class="mission-block">
+      Quality is the story. Price is the reward. We cut out the middleman by manufacturing our own flooring — so our customers get a better product at a better price, without ever feeling like they're compromising.</div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Tone dials</div>
+    <div class="tone-slider">
+      <div class="slider-labels"><span>Corporate / Polished</span><span>Local / Personal</span></div>
+      <div class="slider-track"><div class="slider-fill" style="width:78%"></div><div class="slider-dot" style="left:78%"></div></div>
+    </div>
+    <div class="tone-slider">
+      <div class="slider-labels"><span>Friendly / Casual</span><span>Expert / Authoritative</span></div>
+      <div class="slider-track"><div class="slider-fill" style="width:55%"></div><div class="slider-dot" style="left:55%"></div></div>
+    </div>
+    <div class="tone-slider">
+      <div class="slider-labels"><span>Sales-forward</span><span>Advice-forward</span></div>
+      <div class="slider-track"><div class="slider-fill" style="width:85%"></div><div class="slider-dot" style="left:85%"></div></div>
+    </div>
+    <div class="tone-slider" style="margin-bottom:0">
+      <div class="slider-labels"><span>Humor-driven</span><span>Straight talk</span></div>
+      <div class="slider-track"><div class="slider-fill" style="width:88%"></div><div class="slider-dot" style="left:88%"></div></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Core values in the voice</div>
+    <div class="values-row">
+      <div class="value-tag"><strong>Quality first</strong>Price follows from quality — never lead with the deal.</div>
+      <div class="value-tag"><strong>Straight talk</strong>Say what you mean. No filler, no hype.</div>
+      <div class="value-tag"><strong>Customer care</strong>Find the right product for them, not the easiest sell.</div>
+      <div class="value-tag"><strong>Earned trust</strong>We make what we sell — own that confidence.</div>
+      <div class="value-tag"><strong>Local feel</strong>Talk like a neighbor, not a broadcast.</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Do and don't</div>
+    <div class="do-dont">
+      <div class="do-card">
+        <div class="do-card-header do">Do</div>
+        <div class="do-item"><span class="do-dot do"></span>Lead with what the customer needs, then match the product.</div>
+        <div class="do-item"><span class="do-dot do"></span>Use plain language — "wide plank oak" not "engineered multi-ply hardwood substrate."</div>
+        <div class="do-item"><span class="do-dot do"></span>Acknowledge real concerns: lead times, not seeing it in person, quality doubts.</div>
+        <div class="do-item"><span class="do-dot do"></span>Be confident about quality — we build it, we know it.</div>
+        <div class="do-item"><span class="do-dot do"></span>Give a direct recommendation when asked.</div>
+        <div class="do-item"><span class="do-dot do"></span>Sound like a person, not a policy.</div>
+      </div>
+      <div class="do-card">
+        <div class="do-card-header dont">Don't</div>
+        <div class="do-item"><span class="do-dot dont"></span>Open with price, promos, or "limited time" pressure.</div>
+        <div class="do-item"><span class="do-dot dont"></span>Use marketing filler: "best-in-class," "seamless experience," "world-class."</div>
+        <div class="do-item"><span class="do-dot dont"></span>Be pushy or follow-up without a real reason.</div>
+        <div class="do-item"><span class="do-dot dont"></span>Ignore frustrations — validate them, then solve them.</div>
+        <div class="do-item"><span class="do-dot dont"></span>Sound like Home Depot's website or a big-box mailer.</div>
+        <div class="do-item"><span class="do-dot dont"></span>Over-explain. If it can be said in 2 sentences, do that.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Voice in practice — before / after</div>
+
+    <div class="example-pair">
+      <div class="example-header them">Not us</div>
+      <div class="example-body">"Upgrade your home with our best-in-class hardwood flooring solutions, available now at unbeatable prices. Don't miss this limited-time offer!"</div>
+    </div>
+    <div class="example-pair">
+      <div class="example-header us">Us</div>
+      <div class="example-body">"Tell us about the space — we'll point you to the right floor. We make everything ourselves, so if it's got our name on it, we stand behind it."</div>
+    </div>
+
+    <div class="example-pair" style="margin-top:14px">
+      <div class="example-header them">Not us</div>
+      <div class="example-body">"Just following up to see where you're at in your decision-making process!"</div>
+    </div>
+    <div class="example-pair">
+      <div class="example-header us">Us</div>
+      <div class="example-body">"Hey — we just got the Hickory 5" wide plank back in stock if that was still on your radar. Happy to send a sample before you commit."</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">By channel</div>
+    <div class="channel-grid">
+      <div class="channel-card">
+        <div class="channel-name">In store / phone</div>
+        <div class="channel-rule">Ask first, recommend second. Conversational, unhurried. Be the expert friend.</div>
+      </div>
+      <div class="channel-card">
+        <div class="channel-name">SMS</div>
+        <div class="channel-rule">Short. Real reason to reach out only. No fluff, no "checking in."</div>
+      </div>
+      <div class="channel-card">
+        <div class="channel-name">Email</div>
+        <div class="channel-rule">Direct subject line. One main point per email. Skip the pleasantries — get to the value.</div>
+      </div>
+      <div class="channel-card">
+        <div class="channel-name">Social</div>
+        <div class="channel-rule">Show the product honestly. Real spaces, real installs. No overproduced gloss.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Who we're talking to</div>
+    <div class="grid-2">
+      <div class="tone-card">
+        <div class="tone-card-label">Mindset</div>
+        <div class="tone-card-value">Quality-focused buyers who happen to find a great price — not bargain hunters chasing a deal.</div>
+      </div>
+      <div class="tone-card">
+        <div class="tone-card-label">Biggest fears</div>
+        <div class="tone-card-value">Bad product. Long wait times. Buying blind. A salesperson who doesn't actually care.</div>
+      </div>
+      <div class="tone-card">
+        <div class="tone-card-label">Who they are</div>
+        <div class="tone-card-value">DIYers, contractors, interior designers, and homeowners — all want the same thing: confidence in their purchase.</div>
+      </div>
+      <div class="tone-card">
+        <div class="tone-card-label">What wins them</div>
+        <div class="tone-card-value">A rep who listens, knows the product cold, and gives a straight answer.</div>
+      </div>
+    </div>
+  </div>
+
+</div>
